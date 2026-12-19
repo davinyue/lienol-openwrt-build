@@ -169,8 +169,8 @@ jobs:
 
           find "$TARGET_DIR" -maxdepth 1 -type f -exec cp -v {} "$RELEASE_DIR/" \;
 
-          if ! find "$RELEASE_DIR" -maxdepth 1 -type f -name '*.bin' | grep -q .; then
-            echo "No firmware image found in $TARGET_DIR (check if image exceeded 15872k flash limit)" >&2
+          if ! find "$RELEASE_DIR" -maxdepth 1 -type f -name '*-sysupgrade.bin' | grep -q .; then
+            echo "No sysupgrade firmware image (*-sysupgrade.bin) found in $TARGET_DIR (check if image exceeded 15872k flash limit)" >&2
             exit 1
           fi
 
