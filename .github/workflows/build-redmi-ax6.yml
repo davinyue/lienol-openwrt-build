@@ -2,8 +2,8 @@ name: Build Redmi AX6 Firmware
 
 on:
   schedule:
-    # 每周一北京时间 04:00 (UTC 周日 20:00) 自动构建
-    - cron: '0 20 * * 0'
+    # 每周五北京时间 14:00 (UTC 周五 06:00) 自动构建
+    - cron: '0 6 * * 5'
   workflow_dispatch:
     inputs:
       repo_branch:

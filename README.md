@@ -6,8 +6,8 @@
 
 | 机型 / 平台 | 目标架构 | 工作流 | 配置文件 | 定时构建（北京时间） | 可选覆盖目录 |
 | --- | --- | --- | --- | --- | --- |
-| Redmi AX6 (`redmi_ax6-stock`) | `qualcommax/ipq807x` | `.github/workflows/build-redmi-ax6.yml` | `configs/redmi-ax6-stock.config` | 每周一 04:00 (`0 20 * * 0`) | `files/` |
-| x86_64 (`generic`) | `x86/64` | `.github/workflows/build-x86-64.yml` | `configs/x86-64-generic.config` | 每周一 05:00 (`0 21 * * 0`) | `files-x86-64/` |
+| Redmi AX6 (`redmi_ax6-stock`) | `qualcommax/ipq807x` | `.github/workflows/build-redmi-ax6.yml` | `configs/redmi-ax6-stock.config` | 每周五 14:00 (`0 6 * * 5`) | `files/` |
+| x86_64 (`generic`) | `x86/64` | `.github/workflows/build-x86-64.yml` | `configs/x86-64-generic.config` | 每周五 15:00 (`0 7 * * 5`) | `files-x86-64/` |
 
 ## 目录结构
 
