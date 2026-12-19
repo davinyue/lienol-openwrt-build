@@ -1,27 +1,37 @@
-# openwrt-redmi-ax6
+# OpenWrt Auto Build
 
-基于 [davinyue/lienol-openwrt](https://github.com/davinyue/lienol-openwrt)（`25.12` 分支）自动编译红米 AX6（`qualcommax/ipq807x`，`redmi_ax6-stock`）OpenWrt 固件的 GitHub Actions 仓库。
+基于 [davinyue/lienol-openwrt](https://github.com/davinyue/lienol-openwrt)（`25.12` 分支）自动编译多平台 OpenWrt 固件并发布 GitHub Release 的工作流仓库。
+
+## 支持平台
+
+| 机型 / 平台 | 目标架构 | 工作流 | 配置文件 | 定时构建（北京时间） | 可选覆盖目录 |
+| --- | --- | --- | --- | --- | --- |
+| Redmi AX6 (`redmi_ax6-stock`) | `qualcommax/ipq807x` | `.github/workflows/build-redmi-ax6.yml` | `configs/redmi-ax6-stock.config` | 每周一 04:00 (`0 20 * * 0`) | `files/` |
+| x86_64 (`generic`) | `x86/64` | `.github/workflows/build-x86-64.yml` | `configs/x86-64-generic.config` | 每周一 05:00 (`0 21 * * 0`) | `files-x86-64/` |
 
 ## 目录结构
 
-- `.github/workflows/build-redmi-ax6.yml`：自动构建与 Release 发布工作流
-- `configs/redmi-ax6-stock.config`：由 `lienol-openwrt` 的 `./scripts/diffconfig.sh` 导出的精简配置（构建时通过 `make defconfig` 自动展开）
-- `files/`（可选）：若存在该目录，构建时会自动复制到 `openwrt/files` 覆盖固件默认文件
+- `.github/workflows/`：各平台独立的 GitHub Actions 构建与 Release 发布工作流
+- `configs/`：由 `lienol-openwrt` 的 `./scripts/diffconfig.sh` 导出的精简配置（构建时通过 `make defconfig` 自动展开）
+- `files/`、`files-x86-64/`（可选）：若存在对应目录，构建时会自动复制到 `openwrt/files` 覆盖固件默认文件
 
 ## 触发方式
 
-- **定时构建**：每周一北京时间 04:00（`cron: '0 20 * * 0'`）自动触发并发布 GitHub Release。
-- **手动触发**：在仓库的 **Actions -> Build Redmi AX6 Firmware -> Run workflow** 中手动运行，可自定义源码分支（默认 `25.12`）以及是否发布 Release（默认开启）。
+- **定时构建**：按上表时间自动触发，编译完成后上传 Artifact（保留 14 天）并发布 GitHub Release。
+- **手动触发**：在仓库的 **Actions** 页面选择对应工作流（`Build Redmi AX6 Firmware` 或 `Build x86_64 Firmware`）点击 **Run workflow**，支持自定义源码分支（默认 `25.12`）及是否发布 Release（默认开启）。
 
-> 说明：工作流已声明 `permissions: contents: write`，直接使用内置 `GITHUB_TOKEN` 发布 Release，无需额外配置 PAT。
+> 说明：工作流均已声明 `permissions: contents: write`，直接使用内置 `GITHUB_TOKEN` 发布 Release，无需额外配置 PAT，且动态适配仓库名称变更。
 >
 > 注意：GitHub 对连续 **60 天** 无新提交的公开仓库会自动禁用定时工作流，如需长期自动构建请在 Actions 页面按需重新启用或保持仓库活跃。
 
 ## 更新配置
 
-在本地 `lienol-openwrt` 仓库执行 `make menuconfig` 调整完配置后，导出并覆盖配置文件即可：
+在本地 `lienol-openwrt` 仓库完成 `make menuconfig` 后，按当前目标平台导出对应配置文件并提交推送：
 
 ```bash
-cd /home/data/openwrt/lienol-openwrt
-./scripts/diffconfig.sh > /home/davinyue/data/openwrt/openwrt-redmi-ax6/configs/redmi-ax6-stock.config
+# 更新 Redmi AX6 配置
+./scripts/diffconfig.sh > <本仓库路径>/configs/redmi-ax6-stock.config
+
+# 更新 x86_64 配置
+./scripts/diffconfig.sh > <本仓库路径>/configs/x86-64-generic.config
 ```
