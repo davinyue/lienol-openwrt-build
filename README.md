@@ -1,0 +1,1 @@
+# openwrt-redmi-ax6
