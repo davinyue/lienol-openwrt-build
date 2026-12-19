@@ -8,17 +8,18 @@
 | --- | --- | --- | --- | --- | --- |
 | Redmi AX6 (`redmi_ax6-stock`) | `qualcommax/ipq807x` | `.github/workflows/build-redmi-ax6.yml` | `configs/redmi-ax6-stock.config` | 每周五 14:00 (`0 6 * * 5`) | `files/` |
 | x86_64 (`generic`) | `x86/64` | `.github/workflows/build-x86-64.yml` | `configs/x86-64-generic.config` | 每周五 15:00 (`0 7 * * 5`) | `files-x86-64/` |
+| 小米路由器 mini (`xiaomi_miwifi-mini`) | `ramips/mt7620` | `.github/workflows/build-xiaomi-miwifi-mini.yml` | `configs/xiaomi-miwifi-mini.config` | 每周五 16:00 (`0 8 * * 5`) | `files-xiaomi-miwifi-mini/` |
 
 ## 目录结构
 
 - `.github/workflows/`：各平台独立的 GitHub Actions 构建与 Release 发布工作流
 - `configs/`：由 `lienol-openwrt` 的 `./scripts/diffconfig.sh` 导出的精简配置（构建时通过 `make defconfig` 自动展开）
-- `files/`、`files-x86-64/`（可选）：若存在对应目录，构建时会自动复制到 `openwrt/files` 覆盖固件默认文件
+- `files/`、`files-x86-64/`、`files-xiaomi-miwifi-mini/`（可选）：若存在对应目录，构建时会自动复制到 `openwrt/files` 覆盖固件默认文件
 
 ## 触发方式
 
 - **定时构建**：按上表时间自动触发，编译完成后上传 Artifact（保留 14 天）并发布 GitHub Release。
-- **手动触发**：在仓库的 **Actions** 页面选择对应工作流（`Build Redmi AX6 Firmware` 或 `Build x86_64 Firmware`）点击 **Run workflow**，支持自定义源码分支（默认 `25.12`）及是否发布 Release（默认开启）。
+- **手动触发**：在仓库的 **Actions** 页面选择对应工作流（`Build Redmi AX6 Firmware`、`Build x86_64 Firmware` 或 `Build Xiaomi MiWiFi Mini Firmware`）点击 **Run workflow**，支持自定义源码分支（默认 `25.12`）及是否发布 Release（默认开启）。
 
 > 说明：工作流均已声明 `permissions: contents: write`，直接使用内置 `GITHUB_TOKEN` 发布 Release，无需额外配置 PAT，且动态适配仓库名称变更。
 >
@@ -34,4 +35,7 @@
 
 # 更新 x86_64 配置
 ./scripts/diffconfig.sh > <本仓库路径>/configs/x86-64-generic.config
+
+# 更新小米路由器 mini 配置
+./scripts/diffconfig.sh > <本仓库路径>/configs/xiaomi-miwifi-mini.config
 ```
