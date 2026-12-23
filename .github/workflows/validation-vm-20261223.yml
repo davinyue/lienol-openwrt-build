@@ -58,7 +58,7 @@ jobs:
               log=open(f"evidence/{mode}-serial.log","w",encoding="utf-8")
               child=pexpect.spawn("qemu-system-x86_64",args,encoding="utf-8",codec_errors="replace",timeout=240)
               child.logfile_read=log
-              prompt=r"root@[^:\r\n]+:[^\r\n]*# "
+              prompt=r"root@[^:\r+\n]+:[^\r\n]*# "
               result="FAIL"
               try:
                   idx=child.expect([r"Please press Enter to activate this console",prompt,
@@ -70,14 +70,14 @@ jobs:
                       raise RuntimeError(f"no usable root console, index={idx}")
                   print(f"{mode}: OpenWrt root shell reached",flush=True)
                   child.sendline("echo 'SMOKE-BEGIN'; uname -a; cat /etc/openwrt_release; uptime; cat /proc/cmdline; mount; df -h; ubus call system board; ubus call system info; ip -br address; ip route; echo 'SMOKE-READY'")
-                  child.expect(r"\r\nSMOKE-READY\r\n",timeout=90)
+                  child.expect(r"\r+\nSMOKE-READY\r+\n",timeout=90)
                   child.expect(prompt,timeout=30)
-                  time.sleep(35)
-                  child.sendline("echo 'SERVICES-BEGIN'; for s in network firewall dnsmasq dropbear uhttpd; do echo SERVICE:$s; if [ -x /etc/init.d/$s ]; then /etc/init.d/$s status; else echo not-installed; fi; done; ubus list; netstat -ln; nslookup localhost 127.0.0.1; echo 'SERVICES-END'")
-                  child.expect(r"\r\nSERVICES-END\r\n",timeout=120)
+                  time.sleep(90)
+                  child.sendline("echo 'SERVICES-BEGIN'; uptime; ip -br address; ip route; ifstatus lan; ifstatus wan; for s in network firewall dnsmasq dropbear uhttpd; do echo SERVICE:$s; if [ -x /etc/init.d/$s ]; then /etc/init.d/$s status; else echo not-installed; fi; done; ubus list; netstat -ln; nslookup localhost 127.0.0.1; echo 'SERVICES-END'")
+                  child.expect(r"\r+\nSERVICES-END\r+\n",timeout=120)
                   child.expect(prompt,timeout=30)
                   child.sendline("echo 'KERNEL-LOG-BEGIN'; dmesg; echo 'KERNEL-LOG-END'; echo 'SYSTEM-LOG-BEGIN'; logread; echo 'SYSTEM-LOG-END'")
-                  child.expect(r"\r\nSYSTEM-LOG-END\r\n",timeout=150)
+                  child.expect(r"\r+\nSYSTEM-LOG-END\r+\n",timeout=150)
                   child.expect(prompt,timeout=30)
                   result="PASS"
               except Exception as e:
@@ -96,8 +96,8 @@ jobs:
                   f.write("\n".join(candidates)+"\n")
               print(f"=== {mode} suspected error lines (review in context) ===")
               print("\n".join(candidates[-100:]))
-              print(f"=== {mode} last 180 log lines ===")
-              print("\n".join(text.splitlines()[-180:]))
+              print(f"=== {mode} full serial and diagnostic logs ===")
+              print(text)
               return result=="PASS" and not re.search(r"Kernel panic - not syncing|Oops:|BUG: unable to handle|EXT4-fs error|SQUASHFS error", text)
           paths=glob.glob("firmware/*ext4-combined.img.gz")
           if len(paths)!=1:
