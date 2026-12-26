@@ -6,9 +6,9 @@
 
 | 机型 / 平台 | 目标架构 | 工作流 | 配置文件 | 定时构建（北京时间） | 可选覆盖目录 |
 | --- | --- | --- | --- | --- | --- |
-| Redmi AX6 (`redmi_ax6-stock`) | `qualcommax/ipq807x` | `.github/workflows/build-redmi-ax6.yml` | `configs/redmi-ax6-stock.config` | 每周五 14:00 (`0 6 * * 5`) | `files/` |
-| x86_64 (`generic`) | `x86/64` | `.github/workflows/build-x86-64.yml` | `configs/x86-64-generic.config` | 每周五 15:00 (`0 7 * * 5`) | `files-x86-64/` |
-| 小米路由器 mini (`xiaomi_miwifi-mini`) | `ramips/mt7620` | `.github/workflows/build-xiaomi-miwifi-mini.yml` | `configs/xiaomi-miwifi-mini.config` | 每周五 16:00 (`0 8 * * 5`) | `files-xiaomi-miwifi-mini/` |
+| Redmi AX6 (`redmi_ax6-stock`) | `qualcommax/ipq807x` | `.github/workflows/build-redmi-ax6.yml` | `configs/redmi-ax6-stock.config` | 每周五 14:17 (`17 6 * * 5`) | `files/` |
+| x86_64 (`generic`) | `x86/64` | `.github/workflows/build-x86-64.yml` | `configs/x86-64-generic.config` | 每周五 15:17 (`17 7 * * 5`) | `files-x86-64/` |
+| 小米路由器 mini (`xiaomi_miwifi-mini`) | `ramips/mt7620` | `.github/workflows/build-xiaomi-miwifi-mini.yml` | `configs/xiaomi-miwifi-mini.config` | 每周五 16:17 (`17 8 * * 5`) | `files-xiaomi-miwifi-mini/` |
 
 ## 目录结构
 

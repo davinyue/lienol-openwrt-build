@@ -2,8 +2,8 @@ name: Build Xiaomi MiWiFi Mini Firmware
 
 on:
   schedule:
-    # 每周五北京时间 16:00 (UTC 周五 08:00) 自动构建，与 Redmi AX6 / x86_64 错峰
-    - cron: '0 8 * * 5'
+    # 每周五北京时间 16:17 (UTC 周五 08:17) 自动构建，与 Redmi AX6 / x86_64 错峰
+    - cron: '17 8 * * 5'
   workflow_dispatch:
     inputs:
       repo_branch:
